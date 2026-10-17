@@ -1,0 +1,24 @@
+# Secrets
+.env
+.arbbot_secrets.json
+.arbbot_settings.json
+
+# Build
+build/
+dist/
+*.spec.bak
+
+# Logs
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+
+# Local logs
+*.log
+.github/workflows/

@@ -1,0 +1,54 @@
+# Arbitrage Engine Configuration
+
+# AI Model Settings
+ai:
+  provider: "lm_studio"
+  base_url: "http://localhost:1234/v1"
+  model: "qwen2.5-14b"
+  temperature: 0.3
+  max_tokens: 1000
+  timeout: 30
+
+# Trading Parameters
+trading:
+  dry_run: true
+  min_profit_percent: 0.5
+  max_position_size_usd: 1000
+  max_daily_loss_usd: 500
+  max_open_positions: 3
+  
+# Risk Management
+risk:
+  max_slippage_percent: 0.2
+  min_liquidity_usd: 10000
+  stop_loss_percent: 2.0
+  emergency_stop_enabled: true
+
+# Arbitrage Detection
+arbitrage:
+  scan_interval_seconds: 5
+  min_spread_percent: 0.3
+  include_fees: true
+  exchanges:
+    - binance
+    - coinbase
+    - kraken
+    - kucoin
+    - bybit
+  trading_pairs:
+    - BTC/USDT
+    - ETH/USDT
+    - SOL/USDT
+
+# Hummingbot Integration
+hummingbot:
+  api_url: "http://localhost:8000"
+  mcp_enabled: true
+  timeout: 10
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/arbbot.log"
+  console: true
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

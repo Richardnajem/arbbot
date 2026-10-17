@@ -1,0 +1,54 @@
+# Exchange Configuration
+
+exchanges:
+  binance:
+    enabled: true
+    name: "Binance"
+    ccxt_id: "binance"
+    fees:
+      maker: 0.001  # 0.1%
+      taker: 0.001  # 0.1%
+    rate_limit: 1200  # requests per minute
+    
+  coinbase:
+    enabled: true
+    name: "Coinbase"
+    ccxt_id: "coinbase"
+    fees:
+      maker: 0.005  # 0.5%
+      taker: 0.005  # 0.5%
+    rate_limit: 600
+    
+  kraken:
+    enabled: true
+    name: "Kraken"
+    ccxt_id: "kraken"
+    fees:
+      maker: 0.0016  # 0.16%
+      taker: 0.0026  # 0.26%
+    rate_limit: 900
+
+  kucoin:
+    enabled: true
+    name: "KuCoin"
+    ccxt_id: "kucoin"
+    fees:
+      maker: 0.001
+      taker: 0.001
+    rate_limit: 1200
+
+  bybit:
+    enabled: true
+    name: "Bybit"
+    ccxt_id: "bybit"
+    fees:
+      maker: 0.001
+      taker: 0.001
+    rate_limit: 1200
+
+# Withdrawal fees (approximate, in USD)
+withdrawal_fees:
+  BTC: 0.0005
+  ETH: 0.005
+  SOL: 0.01
+  USDT: 1.0

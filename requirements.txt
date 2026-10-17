@@ -1,0 +1,46 @@
+# Core dependencies
+python-dotenv==1.0.0
+PyYAML==6.0.1
+requests==2.31.0
+
+# UI
+PySide6>=6.6.0
+
+# Async support (optional - not currently used in UI)
+# aiohttp>=3.10.0
+
+# Exchange connectivity (crypto)
+ccxt>=4.2.0
+
+# Free WebSocket clients (no ccxt.pro required)
+websockets>=12.0
+
+# Brokerage connectivity (stocks) - modern SDK (avoids websockets conflicts)
+alpaca-py>=0.42.0
+
+# Web3 (for CEX-DEX and Flash Loan - optional)
+# web3>=6.0.0
+
+# Data handling
+pandas>=2.1.0
+numpy>=1.26.0
+
+# Market data platform (optional; may require Python 3.12 / build tools on Windows)
+# openbb>=4.0.0
+
+# Research library (optional)
+# arbitragelab>=1.0.0
+
+# Logging and monitoring
+colorlog>=6.8.0
+
+# Optional: AI (LM Studio OpenAI-compatible API)
+# openai>=1.12.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+pytest-mock>=3.12.0
+
+# Build
+pyinstaller>=6.0.0
