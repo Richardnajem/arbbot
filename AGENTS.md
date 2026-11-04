@@ -78,3 +78,15 @@ than silently returning no opportunities.
   not in the repo.
 - Free market-data sources rate-limit; provider code is expected to back off and
   surface throttling (see the retry helpers in `src/utils/`).
+
+## Release rule (mandatory)
+
+Version lives in `src/__init__.py` (`__version__`); there is no `package.json`.
+
+1. **Version** - bump `__version__`.
+2. **Verify** - `.venv/Scripts/python.exe -m pytest tests`.
+3. **EXE** - `.venv/Scripts/python.exe scripts/build_exe.py` -> `dist/ArbBot.exe`.
+4. **Push** - commit, then `git push origin main`.
+
+`.github/workflows/` is git-ignored on purpose (the token has no `workflow` scope).
+Never commit it.

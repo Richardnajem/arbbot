@@ -22,3 +22,6 @@ venv/
 # Local logs
 *.log
 .github/workflows/
+
+# Generated analysis reports (CSV output, not source)
+/*.csv
