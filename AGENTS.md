@@ -81,6 +81,8 @@ than silently returning no opportunities.
 
 ## Release rule (mandatory)
 
+`release.bat` in this folder runs these steps for you (`--help` lists the flags: `--yes`, `--build-only`, `--no-deploy`, `--check`).
+
 Version lives in `src/__init__.py` (`__version__`); there is no `package.json`.
 
 1. **Version** - bump `__version__`.
