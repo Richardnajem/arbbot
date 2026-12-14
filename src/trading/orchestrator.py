@@ -22,8 +22,31 @@ class TradingOrchestrator:
         self.logger = _logger
         self._alpaca = AlpacaExecutor()
 
+    @staticmethod
+    def _is_sports(opportunity: Dict[str, Any]) -> bool:
+        """Sports opportunities carry odds, not a tradeable symbol."""
+        kind = str(
+            opportunity.get("asset_class")
+            or opportunity.get("category")
+            or opportunity.get("kind")
+            or opportunity.get("domain")
+            or ""
+        ).lower()
+        if kind in {"sports", "sport", "sports_betting", "sportsbet", "sportsbook"}:
+            return True
+        return "buy_odds" in opportunity or "sell_odds" in opportunity
+
     def execute_arbitrage(self, opportunity: Dict[str, Any], dry_run: bool | None = None) -> Dict[str, Any]:
         """Execute or simulate an arbitrage opportunity. Uses trial mode from Settings when dry_run is None."""
+        # Sports is a demo feed. It must never reach an execution endpoint, even
+        # with trial mode off: there is no order to place, only odds to compare.
+        if self._is_sports(opportunity):
+            self.logger.info("Orchestrator: refused a sports opportunity (demo only)")
+            return {
+                "success": False,
+                "sports_demo": True,
+                "message": "Sports is demo only. No order was sent.",
+            }
         use_dry = dry_run if dry_run is not None else get_trial_mode()
         self.logger.info("Orchestrator: execute_arbitrage (stub, trial_mode=%s, dry_run=%s)", get_trial_mode(), use_dry)
         if use_dry:
