@@ -2,5 +2,5 @@
 Arbitrage Engine - AI-Powered Cryptocurrency Arbitrage Trading System
 """
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 __author__ = "ArbBot Team"
